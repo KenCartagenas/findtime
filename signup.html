@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Findtime</title>
+    <link rel="stylesheet" href="signup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="signup-container">
+        <div id="signup-box">
+            <form id="signup-form">
+                <div id="join">
+                    <h2>Create Findtime account</h2>
+                </div>
+                <div id="pic">
+                    <img src="assets/icons/findtime.png" alt="">
+                </div>
+                <div id="message">
+                    <p>Create an account to connect your schedule with your friends, family, or lover</p>
+                </div>
+                <div id="credentials-box">
+                    <div id="disp">
+                        <input type="text" name="displayname" id="display-input" placeholder=" " required>
+                        <label for="display-input">Display Name</label>
+                    </div>
+                    <div id="usn">
+                        <input type="text" name="username" id="username-input" placeholder=" " required>
+                        <label for="username-input">Username</label>
+                    </div>
+                    <div id="pass">
+                        <input type="password" name="password" id="password-input" placeholder=" " required>
+                        <label for="password-input">Password</label>
+                    </div>
+                    <p id="password-result"></p>
+                    <p id="alert"></p>
+                </div>
+                <div id="submit-button-box">
+                    <button id="submit-button">Sign Up</button>
+                    <a href="/login.html" style="font-size: small;">I already have an account</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="signup.js"></script>
+</body>
+
+</html>

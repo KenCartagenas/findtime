@@ -1,0 +1,486 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    /* Ensures scrollbar appears when needed */
+}
+
+#setup-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 100vh;
+    /* Use viewport height */
+    overflow: visible;
+    /* Ensure not hidden */
+}
+
+#setup-box {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#setup-box img {
+    width: 100px;
+    padding-bottom: 10px;
+}
+
+.box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.hr-or-hr {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #666;
+    gap: 10px;
+}
+
+.hr-or-hr hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid #ccc;
+    margin: 0;
+}
+
+#dspnm,
+#bio,
+#prgm,
+#schl {
+    position: relative;
+    width: 100%;
+}
+
+.box input[type="text"] {
+    width: 100%;
+    padding: 14px 10px 14px 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: none;
+    outline: none;
+}
+
+.box label {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    color: #777;
+    background-color: rgb(255, 255, 255);
+    padding: 0 4px;
+    font-size: 16px;
+    transition: 0.2s ease all;
+    pointer-events: none;
+}
+
+.box input:focus+label,
+.box input:not(:placeholder-shown)+label {
+    top: -8px;
+    left: 8px;
+    font-size: 12px;
+    color: #333;
+}
+
+#display-name-box {
+    display: none;
+    max-width: 350px;
+}
+
+#avatar-box {
+    display: flex;
+    gap: 10px;
+    flex-direction: column;
+}
+
+.avatar-section {
+    display: flex;
+    gap: 20px;
+}
+
+.avatars {
+    width: 80px;
+    height: 80px;
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: 0 0 5px #333;
+    /* x-offset, y-offset, blur-radius, color */
+    gap: 10px;
+}
+
+#avatar-box img {
+    border-radius: 100px;
+    width: 80px;
+    cursor: pointer;
+}
+
+.avatars.selected {
+    border: 3px solid #007BFF;
+    /* Blue border */
+    border-radius: 100px;
+}
+
+.btn-box {
+    display: flex;
+    justify-content: end;
+    width: 100%;
+}
+
+#btn-box2 {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.btn {
+    font-family: 'Poppins', sans-serif;
+    font-size: large;
+    color: rgb(255, 255, 255);
+    width: 40%;
+    height: 40px;
+    border: none;
+    border-radius: 30px;
+    background-color: rgb(0, 0, 0);
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+.btn:active {
+    background-color: #757575;
+    color: #333;
+}
+
+#icon1,
+#icon2,
+#icon3,
+#icon4,
+#icon5,
+#icon6 {
+    transition: transform 0.3s ease;
+}
+
+#icon1:hover,
+#icon2:hover,
+#icon3:hover,
+#icon4:hover,
+#icon5:hover,
+#icon6:hover {
+    transform: scale(1.2);
+    /* 1.0 = normal size, 1.1 = 10% larger */
+}
+
+#sched {
+    display: none;
+    max-width: 350px;
+    flex-direction: column;
+}
+
+#add-btn {
+    color: white;
+    background-color: rgb(24, 184, 24);
+}
+
+#add-btn:hover {
+    background-color: forestgreen;
+}
+
+#btn-box3 {
+    display: flex;
+    justify-content: end;
+}
+
+/* For the container holding all schedule forms */
+/* Schedule container styling */
+#sched {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Schedule box styling */
+#sched-box {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    margin: 20px 0;
+}
+
+/* Individual schedule form styling */
+.schedule-form {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+}
+
+/* Form elements styling */
+.schedule-form .form-row {
+    margin-bottom: 15px;
+}
+
+.schedule-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+    color: #333;
+}
+
+.schedule-form input,
+.schedule-form select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* Time inputs row */
+.time-inputs {
+    display: flex;
+    gap: 15px;
+}
+
+.time-inputs .form-row {
+    flex: 1;
+}
+
+/* Button styling */
+.btn-container {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+#add-btn {
+    background: #4CAF50;
+    padding: 10px 20px;
+    margin: 10px 0;
+}
+
+.delete-btn {
+    background: #f44336;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.delete-btn:hover {
+    background: #d32f2f;
+}
+
+#final {
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+#final-image-box {
+    border-radius: 100px;
+    overflow: hidden;
+    background-color: #333;
+    width: 80px;
+    height: 80px;
+}
+
+#final-image-box img {
+    overflow: hidden;
+    border-radius: 100px;
+    width: 80px;
+}
+
+#pers-info {
+    display: flex;
+    flex-direction: column;
+    width: 350px;
+}
+
+#name-box {
+    padding-left: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: left;
+    text-align: left;
+}
+
+#info-box {
+    display: flex;
+    flex-direction: row;
+}
+
+/* Ensure buttons are above other elements */
+#back-btn2, #next-btn3 {
+  position: relative;
+  z-index: 100;
+}
+
+.profile {
+    max-width: 400px;
+    border-radius: 5px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.226);
+    background-color: #eeeeee;
+}
+
+.profile-content {
+    padding: 10px;
+    width: 100%;
+}
+
+.profile-header {
+    padding-left: 5px;
+    display: flex;
+    align-items: center;
+}
+
+.avatar-frame {
+    width: 80px;
+    height: 80px;
+    border-radius: 100px;
+    overflow: hidden;
+    box-shadow: 0 0 5px #333;
+    /* x-offset, y-offset, blur-radius, color */
+    gap: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.name-box {
+    text-align: left;
+    padding: 20px;
+}
+
+.about-section {
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #ffffff;
+}
+
+#bio-line {
+    width: 90%;
+}
+
+.details {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding-top: 5px;
+    align-items: flex-start;
+    padding-left: 10px;
+}
+
+.bio {
+    padding-top: 10px;
+}
+
+.username {
+    margin-top: -15px;
+    opacity: 60%;
+}
+
+/* Day Card */
+.day-card {
+    margin-bottom: 10px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    padding: 24px;
+    width: 320px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.day-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* Header */
+.day-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.day-header .day-emoji {
+    font-size: 1.8rem;
+}
+
+.day-header h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin: 0;
+    color: #333;
+}
+
+/* Schedule Items */
+.schedule-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Schedule Bubble */
+.schedule-bubble {
+    background-color: #f0f4ff;
+    border-left: 4px solid #5c6ac4;
+    border-radius: 10px;
+    padding: 12px 16px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.schedule-time,
+.schedule-title,
+.schedule-location {
+    font-size: 0.95rem;
+    margin: 4px 0;
+    color: #444;
+}
+
+.schedule-time {
+    font-weight: 500;
+    color: #333;
+}
+
+.schedule-title {
+    font-weight: 600;
+    color: #5c6ac4;
+}
+
+.schedule-location {
+    color: #777;
+}
+
+.schedules-container {
+    padding-top: 10px;
+}

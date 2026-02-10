@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Reset Password - Findtime</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body,
+        html {
+            height: 100%;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #res-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #res-box {
+            min-width: 350px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 400px;
+        }
+
+        #credentials-box {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            width: 100%;
+        }
+
+        #usn,
+        #pass {
+            position: relative;
+            width: 100%;
+            padding-bottom: 5px;
+        }
+
+        #credentials-box input[type="text"],
+        #credentials-box input[type="password"] {
+            width: 100%;
+            padding: 14px 10px 14px 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            background: none;
+            outline: none;
+        }
+
+        #credentials-box label {
+            position: absolute;
+            top: 14px;
+            left: 10px;
+            color: #777;
+            background-color: rgb(255, 255, 255);
+            padding: 0 4px;
+            font-size: 16px;
+            transition: 0.2s ease all;
+            pointer-events: none;
+        }
+
+        #credentials-box input:focus+label,
+        #credentials-box input:not(:placeholder-shown)+label {
+            top: -8px;
+            left: 8px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        #credentials-box p {
+            padding-top: 10px;
+            padding-bottom: 5px;
+        }
+
+        #submit {
+            font-family: 'Poppins', sans-serif;
+            font-size: large;
+            color: rgb(255, 255, 255);
+            width: 100%;
+            height: 40px;
+            border: none;
+            border-radius: 30px;
+            background-color: rgb(0, 0, 0);
+            cursor: pointer;
+        }
+
+        #checsubmitkusn:hover {
+            background-color: rgb(56, 56, 56);
+        }
+
+        #submit:active {
+            background-color: #757575;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="res-container">
+        <div id="res-box">
+            <h2>Set New Password</h2>
+            <div id="credentials-box">
+                <div id="usn">
+                    <input type="password" id="new-password" placeholder=" " />
+                    <label for="new-password">New password</label>
+                    <p id="alert"></p>
+                    <p id="status"></p>
+                </div>
+                <button id="submit">Update Password</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+    <script>
+        const client = supabase.createClient(
+            'https://xjtkkmyncanpurpysort.supabase.co',
+            'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqdGtrbXluY2FucHVycHlzb3J0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTI4MDE1MzIsImV4cCI6MjA2ODM3NzUzMn0.D3ZoqS31UGoNN6tjQbrZBumBjkBayJ-4JiFdncgHbxI'
+        );
+        const alertp = document.getElementById('alert');
+        const passworddiv = document.getElementById('new-password');
+
+        const hash = window.location.hash.substring(1);
+        const params = new URLSearchParams(hash);
+        const access_token = params.get('access_token');
+        const refresh_token = params.get('refresh_token');
+
+        if (access_token && refresh_token) {
+            client.auth.setSession({ access_token, refresh_token });
+        }
+
+        document.getElementById('submit').addEventListener('click', async () => {
+            const password = document.getElementById('new-password').value;
+            if (!password || password.length < 8) {
+                status.textContent = 'Password is less than 8 or empty';
+                status.style.color = 'red';
+                return;
+            }
+            const { error } = await client.auth.updateUser({ password });
+
+            const status = document.getElementById('status');
+            if (error) {
+                status.textContent = 'Error: ' + error.message;
+                status.style.color = 'red';
+            } else {
+                status.textContent = 'Password successfully updated!';
+                status.style.color = 'green';
+                window.location.href = '/login.html'
+            }
+        });
+
+        passworddiv.addEventListener('input', () => {
+            const passwordvalue = document.getElementById('new-password').value.trim();
+            let passwordCount = passwordvalue.length;
+            if (passwordCount < 8) {
+                alertp.textContent = 'Password must be 8 characters or higher';
+                alertp.style.color = 'red';
+            } else {
+                alertp.textContent = 'Looks good';
+                alertp.style.color = 'green';
+            }
+        });
+    </script>
+
+</body>
+
+</html>

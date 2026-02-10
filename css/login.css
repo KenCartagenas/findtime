@@ -1,0 +1,199 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body,
+html {
+    height: 100%;
+    font-family: 'Poppins', sans-serif;
+}
+
+#login-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+#login-box {
+    min-width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#pic {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+#pic img {
+    width: 82px;
+}
+
+#welcome-box {
+    width: 100%;
+    display: flex;
+    text-align: left;
+    flex-direction: column;
+    padding-bottom: 15px;
+}
+
+#welcome-box h1 {
+    font-weight: bolder;
+}
+
+#welcome-box i{
+    padding-left: 5px;
+}
+
+#credentials-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+#usn,
+#pass {
+    position: relative;
+    width: 100%;
+}
+
+#credentials-box input[type="text"],
+#credentials-box input[type="password"] {
+    width: 100%;
+    padding: 14px 10px 14px 10px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background: none;
+    outline: none;
+}
+
+#credentials-box label {
+    position: absolute;
+    top: 14px;
+    left: 10px;
+    color: #777;
+    background-color: rgb(255, 255, 255);
+    padding: 0 4px;
+    font-size: 16px;
+    transition: 0.2s ease all;
+    pointer-events: none;
+}
+
+#credentials-box input:focus+label,
+#credentials-box input:not(:placeholder-shown)+label {
+    top: -8px;
+    left: 8px;
+    font-size: 12px;
+    color: #333;
+}
+
+#additional-box {
+    font-size: 15px;
+    width: 90%;
+    padding-bottom: 10px;
+    padding-top: 5px;
+    display: flex;
+    justify-content: end;
+}
+
+#submit-button-box {
+    width: 100%;
+}
+
+#submit-button {
+    font-family: 'Poppins', sans-serif;
+    font-size: large;
+    color: rgb(255, 255, 255);
+    width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 30px;
+    background-color: rgb(0, 0, 0);
+    cursor: pointer;
+}
+
+#submit-button:hover {
+    background-color: rgb(56, 56, 56);
+}
+
+#submit-button:active {
+    background-color: #757575;
+    color: #333;
+}
+
+.separator {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    margin-top: -1px;
+    margin-bottom: -3px;
+}
+
+.separator hr {
+    flex: 1;
+    border: none;
+    border-top: 1px solid #b8b8b8;
+}
+
+.separator span {
+    padding: 0 10px;
+    color: #888;
+    font-size: 14px;
+}
+
+#continue-with-google-box {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    padding: 1rem 0;
+}
+
+#continue-with-google {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 320px;
+    height: 45px;
+    background-color: #fff;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 14px;
+    color: #3c4043;
+    border: 1px solid #dadce0;
+    border-radius: 30px;
+    box-shadow: 0 1px 2px rgba(60, 64, 67, 0.3), 0 1px 3px rgba(60, 64, 67, 0.15);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#continue-with-google:hover {
+    background-color: #f7f8f8;
+    box-shadow: 0 2px 4px rgba(60, 64, 67, 0.3), 0 3px 6px rgba(60, 64, 67, 0.15);
+}
+
+#continue-with-google img {
+    width: 20px;
+    height: 20px;
+}
+
+#errorp {
+    text-align: left;
+    margin-top: -10px;
+    padding-left: 5px;
+    font-size: 13px;
+}

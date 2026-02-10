@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup - Findtime</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="css/setup.css">
+</head>
+
+<body>
+  <div id="setup-container">
+    <div id="setup-box">
+      <h1>Welcome to Findtime!</h1>
+      <img src="assets/icons/findtime.png" alt="">
+      <div id="avatar-box">
+        <div class="hr-or-hr">
+          <hr><span>Choose avatar</span>
+          <hr>
+        </div>
+        <div class="avatar-section">
+          <div id="icon1" class="avatars">
+            <img src="assets/icons/icon1.jpg" alt="">
+          </div>
+          <div id="icon2" class="avatars">
+            <img src="assets/icons/icon2.jpg" alt="">
+          </div>
+          <div id="icon3" class="avatars">
+            <img src="assets/icons/icon3.jpg" alt="">
+          </div>
+        </div>
+        <div class="avatar-section">
+          <div id="icon4" class="avatars">
+            <img src="assets/icons/icon4.jpg" alt="">
+          </div>
+          <div id="icon5" class="avatars">
+            <img src="assets/icons/icon5.jpg" alt="">
+          </div>
+          <div id="icon6" class="avatars">
+            <img src="assets/icons/icon6.jpg" alt="">
+          </div>
+        </div>
+        <div class="btn-box">
+          <button id="next-btn1" class="btn">Next</button>
+        </div>
+      </div>
+      <div id="display-name-box" class="box">
+        <div id="dspnm">
+          <input type="text" name="display-name" id="display-name" class="info" placeholder=" " required>
+          <label for="display-name">Enter Display Name</label>
+        </div>
+        <div id="bio">
+          <input type="text" name="about-you" id="about-you" class="info" placeholder=" " required>
+          <label for="about-you">About You</label>
+        </div>
+        <div id="prgm">
+          <input type="text" name="prog" id="prog" placeholder=" " required>
+          <label for="prog">Program/Strand/Grade Level(optional)</label>
+        </div>
+        <div id="schl">
+          <input type="text" name="school" id="school" placeholder=" " required>
+          <label for="school">School(optional)</label>
+        </div>
+        <p id="err"></p>
+        <div id="btn-box2">
+          <button id="back-btn1" class="btn">Back</button>
+          <button id="next-btn2" class="btn">Next</button>
+        </div>
+      </div>
+      <div id="sched">
+        <div class="hr-or-hr">
+          <hr><span>Set Schedule</span>
+          <hr>
+        </div>
+        <div id="sched-box">
+          <!-- Schedule forms will be added here -->
+        </div>
+
+        <button id="add-btn" class="btn">+ Add Schedule</button>
+        <div class="hr-or-hr">
+          <hr><span>...</span>
+          <hr>
+        </div>
+        <div class="btn-container">
+          <button id="back-btn2" class="btn">Back</button>
+          <button id="next-btn3" class="btn">Next</button>
+        </div>
+      </div>
+      <div id="final" class="box">
+      </div>
+    </div>
+  </div>
+  <script src="script/setup.js" defer></script>
+</body>
+
+</html>
